@@ -19,7 +19,7 @@ function App(){
  const [sessions,setSessions]=useState([]);
  const [modal,setModal]=useState(false),[editing,setEditing]=useState(null),[config,setConfig]=useState(false),[choosePeriod,setChoosePeriod]=useState(false),[showOverview,setShowOverview]=useState(false);
  const [form,setForm]=useState({day:'Monday',time:periods[0].start,subject:'',code:'',teacher:'',room:''});
- const subjectOptions=[...new Map([...randomChoices,...sessions].filter(s=>s.subject).map(s=>[s.subject,s])).values()];
+ const subjectOptions=[...new Map(sessions.filter(s=>s.subject).map(s=>[s.subject,s])).values()];
  const subjectColor=name=>{const builtIn=randomChoices.find(s=>s.subject===name);if(builtIn)return builtIn.color;const existing=sessions.find(s=>s.subject===name&&s.color);if(existing)return existing.color;const palette=['lavender','mint','blue','peach','rose','cyan','gold'];const used=new Set(sessions.filter(s=>s.subject!==name).map(s=>s.color));return palette.find(color=>!used.has(color))||palette[Math.abs([...name].reduce((n,c)=>n+c.charCodeAt(0),0))%palette.length]};
  React.useEffect(()=>{const refresh=()=>setToday(new Date());const timer=setInterval(refresh,60_000);window.addEventListener('focus',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh)}},[]);
  React.useEffect(()=>{localStorage.setItem('slotify-sessions',JSON.stringify(sessions))},[sessions]);
